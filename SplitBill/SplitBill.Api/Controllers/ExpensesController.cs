@@ -29,4 +29,10 @@ public class ExpensesController : BaseController
     {
         return Ok(await _expenseService.GetAllAsync(CurrentUserId, groupId));
     }
+
+    [HttpGet("/api/expenses/{id:int}")]
+    public async Task<ActionResult<ExpenseDto>> Get(int id)
+    {
+        return Ok(await _expenseService.GetAsync(CurrentUserId, id));
+    }
 }

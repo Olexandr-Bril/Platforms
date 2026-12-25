@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using SplitBill.Business.Exceptions;
+using SplitBill.Data.Storage;
 
 namespace SplitBill.Api.Middleware;
 
@@ -27,6 +30,9 @@ public class ErrorMiddleware
                 UnauthorizedException => StatusCodes.Status401Unauthorized,
                 ForbiddenException => StatusCodes.Status403Forbidden,
                 NotFoundException => StatusCodes.Status404NotFound,
+                StorageUnavailableException => StatusCodes.Status503ServiceUnavailable,
+                BadHttpRequestException badRequest => badRequest.StatusCode,
+                InvalidDataException => StatusCodes.Status413PayloadTooLarge,
                 _ => StatusCodes.Status500InternalServerError,
             };
 
@@ -37,9 +43,21 @@ public class ErrorMiddleware
                 _logger.LogError(ex, "Unhandled error");
                 message = "Something went wrong.";
             }
+            else if (status == StatusCodes.Status503ServiceUnavailable)
+            {
+                _logger.LogError(ex, "File storage error");
+            }
 
             context.Response.StatusCode = status;
-            await context.Response.WriteAsJsonAsync(new { status, error = message });
+            await context.Response.WriteAsJsonAsync(
+                new ProblemDetails
+                {
+                    Status = status,
+                    Title = ReasonPhrases.GetReasonPhrase(status),
+                    Detail = message,
+                },
+                options: null,
+                contentType: "application/problem+json");
         }
     }
 }

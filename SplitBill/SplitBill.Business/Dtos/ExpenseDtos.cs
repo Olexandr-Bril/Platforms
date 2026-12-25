@@ -25,4 +25,5 @@ public record ExpenseDto(
     int PaidById,
     string PaidByName,
     DateTime CreatedAt,
+    bool HasReceipt,
     List<ShareDto> Shares);

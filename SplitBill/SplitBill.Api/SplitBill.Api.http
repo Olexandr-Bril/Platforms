@@ -64,3 +64,15 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "toUserId": 1, "amount": 100 }
+
+### Одна витрата
+GET {{host}}/api/expenses/1
+Authorization: Bearer {{token}}
+
+### Посилання на чек (завантажити фото зручніше через Swagger)
+GET {{host}}/api/expenses/1/receipt
+Authorization: Bearer {{token}}
+
+### Видалити чек
+DELETE {{host}}/api/expenses/1/receipt
+Authorization: Bearer {{token}}

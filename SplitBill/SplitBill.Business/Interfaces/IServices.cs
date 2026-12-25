@@ -25,6 +25,17 @@ public interface IExpenseService
     Task<ExpenseDto> AddAsync(int userId, int groupId, CreateExpenseDto dto);
 
     Task<List<ExpenseDto>> GetAllAsync(int userId, int groupId);
+
+    Task<ExpenseDto> GetAsync(int userId, int expenseId);
+}
+
+public interface IReceiptService
+{
+    Task<ReceiptDto> UploadAsync(int userId, int expenseId, Stream content, string fileName);
+
+    Task<ReceiptDto> GetAsync(int userId, int expenseId);
+
+    Task DeleteAsync(int userId, int expenseId);
 }
 
 public interface IBalanceService

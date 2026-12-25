@@ -18,5 +18,11 @@ public class Expense
 
     public DateTime CreatedAt { get; set; }
 
+    public string? ReceiptKey { get; set; }
+
+    public string? ReceiptContentType { get; set; }
+
+    public string? ReceiptFileName { get; set; }
+
     public List<ExpenseShare> Shares { get; set; } = new();
 }

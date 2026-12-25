@@ -47,6 +47,9 @@ public class AppDbContext : DbContext
         {
             e.Property(x => x.Description).IsRequired().HasMaxLength(200);
             e.Property(x => x.Amount).HasPrecision(18, 2);
+            e.Property(x => x.ReceiptKey).HasMaxLength(200);
+            e.Property(x => x.ReceiptContentType).HasMaxLength(50);
+            e.Property(x => x.ReceiptFileName).HasMaxLength(100);
             e.HasOne(x => x.Group).WithMany(g => g.Expenses).HasForeignKey(x => x.GroupId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.PaidBy).WithMany().HasForeignKey(x => x.PaidById).OnDelete(DeleteBehavior.Restrict);
         });

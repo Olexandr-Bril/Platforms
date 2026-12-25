@@ -5,16 +5,19 @@ using SplitBill.Business.Helpers;
 using SplitBill.Business.Interfaces;
 using SplitBill.Data;
 using SplitBill.Data.Entities;
+using SplitBill.Data.Repositories;
 
 namespace SplitBill.Business.Services;
 
 public class ExpenseService : IExpenseService
 {
     private readonly AppDbContext _db;
+    private readonly IExpenseRepository _expenses;
 
-    public ExpenseService(AppDbContext db)
+    public ExpenseService(AppDbContext db, IExpenseRepository expenses)
     {
         _db = db;
+        _expenses = expenses;
     }
 
     public async Task<ExpenseDto> AddAsync(int userId, int groupId, CreateExpenseDto dto)
@@ -127,6 +130,12 @@ public class ExpenseService : IExpenseService
         return expenses.Select(e => ToDto(e, names)).ToList();
     }
 
+    public async Task<ExpenseDto> GetAsync(int userId, int expenseId)
+    {
+        Expense expense = await ExpenseAccess.GetExpenseForUserAsync(_expenses, expenseId, userId);
+        return ToDto(expense, GroupHelper.GetNames(expense.Group));
+    }
+
     private static ExpenseDto ToDto(Expense expense, Dictionary<int, string> names)
     {
         List<ShareDto> shares = expense.Shares
@@ -140,6 +149,7 @@ public class ExpenseService : IExpenseService
             expense.PaidById,
             names.GetValueOrDefault(expense.PaidById, "?"),
             expense.CreatedAt,
+            expense.ReceiptKey != null,
             shares);
     }
 }
