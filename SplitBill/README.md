@@ -1,6 +1,6 @@
 # SplitBill
 
-Навчальний проєкт — спрощена копія Splitwise. Web API на .NET 9 + Entity Framework Core (SQLite).
+Навчальний проєкт — спрощена копія Splitwise. Web API на .NET 9 + Entity Framework Core (PostgreSQL).
 Можна створити групу, додавати спільні витрати і дивитись, хто кому скільки винен.
 
 ## Функціонал
@@ -31,10 +31,15 @@ dotnet test
 dotnet run --project SplitBill.Api
 ```
 
-API запускається на http://localhost:5100, файл бази `splitbill.db` створюється автоматично через міграції.
-Swagger: http://localhost:5100/swagger
+Перед першим запуском треба вказати рядок підключення до PostgreSQL (можна взяти в Neon):
 
-Якщо лишився старий `splitbill.db`, створений ще без міграцій, його треба видалити.
+```
+cd SplitBill.Api
+dotnet user-secrets set "ConnectionStrings:Default" "postgresql://..."
+```
+
+API запускається на http://localhost:5100, таблиці створюються автоматично через міграції.
+Swagger: http://localhost:5100/swagger
 
 Приклади запитів є у файлі `SplitBill.Api/SplitBill.Api.http`.
 
@@ -75,9 +80,15 @@ dotnet user-secrets set "Storage:AccessKeyId" "..."
 dotnet user-secrets set "Storage:SecretAccessKey" "..."
 ```
 
-На сервері ті самі значення задаються змінними середовища: `Storage__ServiceUrl`, `Storage__Region`,
-`Storage__BucketName`, `Storage__AccessKeyId`, `Storage__SecretAccessKey`.
 Без ключів застосунок працює, але запити до чеків повертають 503.
+
+## Деплой на Render
+
+Web Service з `Dockerfile`, Root Directory — `SplitBill`. Змінні середовища:
+
+- `ConnectionStrings__Default` — рядок підключення до бази
+- `Jwt__Key` — свій випадковий ключ, від 32 символів
+- `Storage__ServiceUrl`, `Storage__Region`, `Storage__BucketName`, `Storage__AccessKeyId`, `Storage__SecretAccessKey`
 
 ## Тести
 

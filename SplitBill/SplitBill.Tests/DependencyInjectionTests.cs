@@ -13,7 +13,7 @@ public class DependencyInjectionTests
         var services = new ServiceCollection();
         services.AddLogging();
         services.AddOptions();
-        services.AddBusiness("Data Source=:memory:");
+        services.AddBusiness("Host=localhost;Database=test");
 
         using ServiceProvider provider = services.BuildServiceProvider();
         using IServiceScope scope = provider.CreateScope();

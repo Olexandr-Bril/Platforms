@@ -12,8 +12,13 @@ using SplitBill.Data.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
-string connectionString = builder.Configuration.GetConnectionString("Default") ?? "Data Source=splitbill.db";
+string connectionString = builder.Configuration.GetConnectionString("Default") ?? string.Empty;
 string jwtKey = builder.Configuration["Jwt:Key"] ?? throw new Exception("Jwt:Key is missing in appsettings.json");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new Exception("ConnectionStrings:Default is not set, see README.md");
+}
 
 builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection("Storage"));
 builder.Services.AddBusiness(connectionString);

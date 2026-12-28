@@ -13,21 +13,21 @@ namespace SplitBill.Data.Migrations
             migrationBuilder.AddColumn<string>(
                 name: "ReceiptContentType",
                 table: "Expenses",
-                type: "TEXT",
+                type: "character varying(50)",
                 maxLength: 50,
                 nullable: true);
 
             migrationBuilder.AddColumn<string>(
                 name: "ReceiptFileName",
                 table: "Expenses",
-                type: "TEXT",
+                type: "character varying(100)",
                 maxLength: 100,
                 nullable: true);
 
             migrationBuilder.AddColumn<string>(
                 name: "ReceiptKey",
                 table: "Expenses",
-                type: "TEXT",
+                type: "character varying(200)",
                 maxLength: 200,
                 nullable: true);
         }
